@@ -43,6 +43,7 @@
   ];
 
   // ----------- Navigation -----------
+  let pendingPage;
   function navigate(page) {
     const main = document.querySelector('.main');
     const current = document.querySelector('.page.active');
@@ -51,7 +52,7 @@
     document.querySelectorAll('.nav-item, .nav-logo, .mob-tab, [data-nav]').forEach(a => {
       const isActive = a.dataset.nav === page;
       a.classList.toggle('active', isActive);
-      if (a.classList.contains('nav-item')) {
+      if (a.matches('.nav-item, .mob-tab')) {
         if (isActive) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
       }
@@ -59,10 +60,14 @@
     const screenLabel = document.getElementById('screen-label');
     if (screenLabel) screenLabel.textContent = target.dataset.screenLabel || '';
     history.replaceState({}, '', '#' + page);
-    if (current === target) return;
+    clearTimeout(pendingPage);
+    if (current === target) {
+      current.classList.remove('leaving');
+      return;
+    }
     if (current) {
       current.classList.add('leaving');
-      setTimeout(() => {
+      pendingPage = setTimeout(() => {
         current.classList.remove('active', 'leaving');
         target.classList.add('active');
         if (main) main.scrollTo({ top: 0, behavior: 'instant' });
@@ -91,9 +96,6 @@
     const el = e.target.closest('[data-cmd]');
     if (el && window.__term) window.__term.runCmd(el.dataset.cmd);
   });
-
-  // Nav logo click
-  document.querySelector('.nav-logo')?.addEventListener('click', () => navigate('home'));
 
   const hash = (location.hash || '').replace('#', '');
   if (['home', 'projects', 'about', 'contact'].includes(hash)) navigate(hash);
@@ -133,7 +135,7 @@
       el.type = 'button';
       el.className = 'ide-item';
       el.dataset.tab = p.id;
-      el.innerHTML = `<span class="glyph">›</span><span>${p.file}</span>`;
+      el.innerHTML = `<span class="glyph" aria-hidden="true">${p.id}</span><span class="project-name">${p.title}</span>`;
       el.addEventListener('click', () => openTab(p.id));
       tree.appendChild(el);
     });
@@ -160,9 +162,10 @@
     // Text in the current language. data-i18n lets a later language switch
     // update it in place.
     const tx = (key) => window.i18n.t(key).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const arrow = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
     const links = [
-      p.github ? `<a class="proj-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : '',
-      p.liveUrl ? `<a class="proj-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.live">${tx('proj.live')}</span> <span aria-hidden="true">↗</span></a>` : '',
+      p.github ? `<a class="proj-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub ${arrow}</a>` : '',
+      p.liveUrl ? `<a class="proj-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.live">${tx('proj.live')}</span> ${arrow}</a>` : '',
     ].filter(Boolean).join('');
     const star = ['situation', 'task', 'action', 'result'].map(k => `
           <div class="star-item">

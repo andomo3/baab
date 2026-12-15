@@ -34,10 +34,12 @@
   .facts > div { grid-template-columns: 96px minmax(0, 1fr); }
 
   /* IDE */
-  /* The list is hidden here, so give the page title room before the
-     project's own serif title. */
-  .ide { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .ide-side { display: none; }
+  /* Use a compact numbered index above the project detail. */
+  .ide { grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 24px; }
+  .ide-children { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .ide-item { justify-content: center; }
+  .ide-item:not(.active) .glyph { color: var(--fg-3); }
+  .project-name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 
 }
 
@@ -165,7 +167,11 @@
 
   /* ── Sections ── */
   .section { padding-top: 20px; padding-bottom: 20px; }
-  .section-head { margin-bottom: 14px; }
+  .section-head { gap: 10px; margin-bottom: 24px; }
+  .section-head h2 { font-size: clamp(36px, 11vw, 70px); }
+  .page-number { font-size: 10px; }
+  .contact-links { grid-template-columns: 1fr; gap: 0; }
+  .contact-links a { width: 100%; justify-content: space-between; }
 
   /* ── Hero terminal ── */
   .hero-terminal-row { margin-top: 32px; }
