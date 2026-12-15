@@ -1,3 +1,27 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
 /* ============================================================
    baab.com v3 — dark editorial
    One dark field, Space Grotesk throughout, hairline rules.
@@ -94,12 +118,6 @@
   --hero-font-sans: 'Space Grotesk', 'IBM Plex Sans', 'Helvetica Neue', Helvetica, sans-serif;
   --hero-font-display: 'Instrument Serif', 'Times New Roman', serif;
   /* The portrait's frame. */
-  --hero-photo-bg: #1E1B18; /* holds the frame while the photo loads */
-  --hero-photo-radius: 24px;
-  --hero-photo-shadow: 0 0 0 1px rgba(244, 241, 234, 0.10), 0 40px 80px -24px rgba(0, 0, 0, 0.65);
-  --hero-photo-scrim: linear-gradient(180deg, rgba(18, 17, 16, 0) 58%, rgba(18, 17, 16, 0.6) 100%);
-
-  /* Layout */
   /* The page's side gutter, from the hero design. The nav, hero, home
      sections and footer all use it, so they share one left and right edge. */
   --gutter: clamp(20px, 5vw, 72px);
@@ -341,14 +359,30 @@ button { font-family: inherit; }
   cursor: pointer;
 }
 
-/* ============================================================
-   HERO — "Polyglot"
-   Ported from the approved reference build (polyglot-hero.html). Colours,
-   type sizes and spacing are the design's own and are kept as given; its
-   palette is the --hero-* tokens in :root. The background is the site's backdrop (.site-bg); the nav is
-   the site's top nav.
-   ============================================================ */
+/* Home retains the shared grain, with a quieter pool of light behind the portrait. */
+body:has([data-page="home"].active) .site-bg {
+  background: radial-gradient(ellipse at 84% 40%, #29251E, #121210 76%);
+}
+body:has([data-page="home"].active) .site-bg span { display: none; }
+
+.hero__network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 0 calc(100% - 190px), transparent calc(100% - 68px)),
+              radial-gradient(ellipse 46% 38% at 24% 46%, #0002 20%, #000 100%);
+  mask-composite: intersect;
+}
 .hero {
+  position: relative;
+  isolation: isolate;
+  --hero-text: #F1EEE6;
+  --hero-muted: #96958E;
+  --hero-accent: #BBA68B;
+  --hero-ink: #121210;
   /* Fills the first screen below the nav. */
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100dvh - var(--header-h));
@@ -371,103 +405,103 @@ button { font-family: inherit; }
 [data-i18n-reserve] > [data-i18n] { position: absolute; inset: 0; }
 .i18n-copy { visibility: hidden; pointer-events: none; user-select: none; }
 
-/* Body: the text column and the portrait share a row that wraps, so the
-   portrait drops below the text on narrow screens. The row sits centred
-   between the nav and the language strip (the two free grid rows), and the
-   strip stays anchored to the bottom of the screen. Spacing inside the text
-   column is margin, not gap, so the free rows can shrink to nothing on short
-   screens. */
+/* Keep the language index at the foot of the viewport when space allows. */
 .hero__main {
   flex-grow: 1;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) auto;
-  padding: 48px 0 56px;
+  grid-template-rows: 1fr auto;
+  padding: clamp(32px, 6vh, 72px) 0 32px;
 }
 .hero__row {
-  grid-row: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 48px 72px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: center;
 }
-.hero__text {
-  flex: 1 1 560px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
+.hero__text { grid-column: 1 / 9; }
 .hero__eyebrow {
-  margin-bottom: 24px;
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 13px;
+  margin-bottom: 28px;
+  color: var(--hero-accent);
+  font-size: clamp(11px, 0.95vw, 14px);
+  line-height: 1.55;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--hero-muted);
 }
-.hero__eyebrow::before { content: ""; flex: none; width: 28px; height: 1px; background: var(--hero-accent); }
-.hero__eyebrow-text { min-width: 0; }
+.hero__eyebrow::before { content: ""; flex: none; width: 32px; height: 1px; background: currentColor; }
 .hero__name {
   margin: 0;
   font-family: var(--hero-font-display);
   font-weight: 400;
-  font-size: clamp(64px, 11vw, 160px);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+  font-size: min(11.8vw, 188px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 .hero__name em { font-style: italic; }
-
-/* Portrait: a 4:5 frame with rounded corners and a soft drop shadow. The photo
-   is graded warm to sit in the palette, and a scrim darkens its foot. The frame
-   is what is sized, not the image, so the photo never moves the layout around
-   it. */
+.hero__statement {
+  margin: 24px 0 0;
+  font: 400 clamp(26px, 2.6vw, 42px)/1.2 var(--hero-font-display);
+  color: var(--hero-accent);
+}
 .hero__portrait {
-  position: relative;
-  flex: 0 0 auto;
-  width: clamp(200px, 23vw, 336px);
-  aspect-ratio: 4 / 5;
+  grid-column: 9 / -1;
   margin: 0;
-  border-radius: var(--hero-photo-radius);
-  overflow: hidden;
-  background: var(--hero-photo-bg);
-  box-shadow: var(--hero-photo-shadow);
 }
 .hero__portrait img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
   object-fit: cover;
-  object-position: 62% 30%; /* keeps the face in the upper third */
-  filter: saturate(0.82) contrast(1.04) sepia(0.08);
+  object-position: 62% 30%;
+  filter: saturate(0.74) contrast(1.04) sepia(0.12);
 }
-.hero__portrait::before {
+.hero__portrait figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--hero-muted);
+}
+.hero__portrait figcaption::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hero-photo-scrim);
-  pointer-events: none;
+  flex: 1;
+  height: 1px;
+  background: var(--hero-rule);
 }
-
-.hero__cta {
-  align-self: flex-start;
+.hero__actions {
   margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.hero__cta, .hero__resume {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 48px;
+  min-height: 48px;
+  gap: 12px;
+}
+.hero__cta {
   padding: 0 24px;
   border-radius: 999px;
   background: var(--hero-text);
   color: var(--hero-ink);
-  font-size: 15px;
-  font-weight: 500;
 }
-.hero__cta:hover { color: var(--hero-ink); }
+.hero__cta:hover { background: var(--hero-accent); color: var(--hero-ink); }
+.hero__resume { color: var(--hero-text); gap: 8px; }
+.hero__resume svg { color: var(--hero-accent); }
+.hero__resume:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 /* Language strip */
-.hero__langs { grid-row: 4; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.hero__langs { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 0 24px; }
 .hero__lang {
   flex: 1 1 140px;
   min-height: 52px;

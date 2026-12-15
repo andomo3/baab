@@ -22,7 +22,9 @@
 
       // Hero
       eyebrow: 'Industrial & Systems Engineering, Georgia Tech',
-      cta: 'View projects',
+      cta: 'Selected work',
+      statement: 'Finding structure in complexity.',
+      resume: 'Résumé',
       learning: 'Learning',
 
       // Page chrome
@@ -139,7 +141,9 @@
 
       // Hero
       eyebrow: 'Uhandisi wa Viwanda na Mifumo, Georgia Tech',
-      cta: 'Tazama miradi',
+      cta: 'Kazi teule',
+      statement: 'Kutafuta mpangilio katika utata.',
+      resume: 'Wasifu',
       learning: 'Ninajifunza',
 
       // Page chrome
@@ -256,7 +260,9 @@
 
       // Hero
       eyebrow: 'Ingeniería Industrial y de Sistemas, Georgia Tech',
-      cta: 'Ver proyectos',
+      cta: 'Proyectos destacados',
+      statement: 'Encontrar estructura en la complejidad.',
+      resume: 'Currículum',
       learning: 'Aprendiendo',
 
       // Page chrome
@@ -373,7 +379,9 @@
 
       // Hero
       eyebrow: 'Промышленная и системная инженерия, Georgia Tech',
-      cta: 'Смотреть проекты',
+      cta: 'Избранные работы',
+      statement: 'Ищу структуру в сложности.',
+      resume: 'Резюме',
       learning: 'Учу',
 
       // Page chrome
