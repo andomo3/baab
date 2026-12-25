@@ -1,14 +1,10 @@
-/* i18n: the site's language, string lookup and the decode transition.
+/* i18n: the site's language, string lookup and the language transition.
 
    Strings live in scripts/strings.js, by language and then by key. The markup
    says what is translatable:
      data-i18n="key"                 the element's text (it holds only that text)
      data-i18n-attr="attr:key;..."   attribute values, such as aria-label and alt
    The current language is set on <html lang>, so CSS can use :lang().
-
-   When the language changes, every string on screen decodes from the old text
-   to the new one like a departures board (see mix). Strings that are not on
-   screen, and every string under reduced motion, swap at once.
 
    A string that wraps to a different number of lines in each language would
    shift the page as it changes. Wrap its live text in a box marked
@@ -23,16 +19,10 @@
   const TODO = 'TODO';
   const STORE_KEY = 'baab.lang';
 
-  const DURATION = 800; // ms for a full decode
-  const REROLL = 55;    // ms between new random glyphs, so the scramble flips rather than buzzes
-  const POOL = 'abcdeghkmnoprstuvwyzñжзиклмнпрсуфшыэюя';
-
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = [];
   let current = 'en';
   let chosen = false; // the visitor picked a language, now or on an earlier visit
-  let frame = 0;      // the running decode's animation frame, if any
-
   // A string in a language. A TODO (or a missing string) falls back to English.
   function t(key, lang = current) {
     const value = (STRINGS[lang] || {})[key];
@@ -49,63 +39,6 @@
     });
   }
 
-  // One frame of the decode, as a string. Character j of the longer text
-  // settles into its new character at progress th = 0.12 + 0.72 * j / (L - 1).
-  // In the 0.3 of progress before that it shows a random glyph (spaces stay
-  // spaces), and before that it still shows the old character.
-  function mix(from, to, p, glyph) {
-    const a = Array.from(from);
-    const b = Array.from(to);
-    const L = Math.max(a.length, b.length);
-    let out = '';
-    for (let j = 0; j < L; j++) {
-      const th = 0.12 + 0.72 * (L > 1 ? j / (L - 1) : 0);
-      const next = b[j] ?? '';
-      if (p >= th) {
-        out += next;
-      } else if (p >= th - 0.3) {
-        const ref = next || a[j] || ' ';
-        out += ref === ' ' ? ' ' : glyph(j);
-      } else {
-        out += a[j] ?? '';
-      }
-    }
-    return out;
-  }
-
-  const pick = () => POOL[Math.floor(Math.random() * POOL.length)];
-
-  // Runs the decode for a list of { el, from, to } jobs on one animation frame
-  // loop. Each job re-rolls its glyphs only when the 55 ms tick changes.
-  function decode(jobs) {
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, Math.max(0, (now - start) / DURATION));
-      const tick = Math.floor(now / REROLL);
-      for (const job of jobs) {
-        if (job.tick !== tick) { job.tick = tick; job.glyphs = []; }
-        job.el.textContent = p < 1
-          ? mix(job.from, job.to, p, (j) => job.glyphs[j] ?? (job.glyphs[j] = pick()))
-          : job.to;
-      }
-      frame = p < 1 ? requestAnimationFrame(step) : 0;
-    };
-    frame = requestAnimationFrame(step);
-  }
-
-  function stopDecode() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-  }
-
-  // On screen: rendered at all (not under display: none, as other pages are)
-  // and inside the viewport.
-  function onScreen(el) {
-    if (!el.getClientRects().length) return false;
-    const r = el.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
-  }
-
   function applyAttributes(root) {
     root.querySelectorAll('[data-i18n-attr]').forEach((el) => {
       el.dataset.i18nAttr.split(';').forEach((pair) => {
@@ -120,21 +53,6 @@
   function apply(root = document) {
     root.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     applyAttributes(root);
-  }
-
-  function swap() {
-    const els = [...document.querySelectorAll('[data-i18n]')];
-    const visible = els.map(onScreen); // read layout first, then write text
-    const jobs = [];
-    els.forEach((el, i) => {
-      const to = t(el.dataset.i18n);
-      const from = el.textContent; // what is showing now, so an interrupted decode carries on from it
-      if (to === from) return;
-      if (visible[i]) jobs.push({ el, from, to, tick: -1, glyphs: [] });
-      else el.textContent = to;
-    });
-    applyAttributes(document);
-    if (jobs.length) decode(jobs);
   }
 
   function reserve(box) {
@@ -170,8 +88,13 @@
     const previous = current;
     current = next;
     document.documentElement.lang = next;
-    stopDecode();
-    if (reducedMotion.matches) apply(); else swap();
+    apply();
+    if (!reducedMotion.matches) {
+      document.querySelectorAll('.hero__text, .nav-links, .mob-nav').forEach(el => {
+        el.animate([{ opacity: 0.3, transform: 'translateY(5px)' },
+                    { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+      });
+    }
     listeners.forEach((fn) => fn(next, previous));
   }
 
@@ -193,7 +116,6 @@
     set,
     apply,
     missing,
-    mix,
     onChange: (fn) => { listeners.push(fn); },
   };
 })();

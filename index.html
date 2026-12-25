@@ -6,7 +6,7 @@
 <title>Abba Ndomo — Data & ML Engineer</title>
 <meta name="description" content="Portfolio of Abba Ndomo — Data & ML engineer at Georgia Tech (CS + ISyE '27), building PerChance and shipping production pipelines." />
 <meta name="author" content="Abba Ndomo" />
-<meta name="theme-color" content="#0C0B09" />
+<meta name="theme-color" content="#141310" />
 <meta property="og:title" content="Abba Ndomo — Data & ML Engineer" />
 <meta property="og:description" content="Portfolio · Georgia Tech CS + ISyE '27 · building PerChance" />
 <meta property="og:type" content="website" />
@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-italic.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="fonts/geist-latin-wght-normal.woff2" crossorigin />
 <!-- The hero portrait is the largest thing above the fold: fetch it early. -->
 <link rel="preload" as="image" href="headshot.jpeg" fetchpriority="high" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D4A464'/></svg>" />
@@ -33,39 +34,39 @@
 
 <!-- Site backdrop: warm glows and grain behind every page, pinned to the
      viewport so content scrolls over it. Decorative. -->
-<div class="site-bg" aria-hidden="true"><span></span><span></span></div>
+<div class="site-bg" aria-hidden="true"><canvas class="site-network"></canvas></div>
 
 <div class="app">
 
   <!-- ============== TOP NAV ============== -->
   <header class="top-nav">
-    <button type="button" class="nav-logo" data-nav="home" lang="en">baab.com</button>
+    <a href="#home" class="nav-logo" data-nav="home" lang="en">baab<span>.</span>com</a>
     <nav class="nav-links">
-      <button type="button" class="nav-item active" data-nav="home" aria-current="page" data-i18n="home">Home</button>
-      <button type="button" class="nav-item" data-nav="projects" data-i18n="projects">Projects</button>
-      <button type="button" class="nav-item" data-nav="about" data-i18n="about">About</button>
-      <button type="button" class="nav-item" data-nav="contact" data-i18n="contact">Contact</button>
+      <a href="#home" class="nav-item active" data-nav="home" aria-current="page" data-i18n="home">Home</a>
+      <a href="#projects" class="nav-item" data-nav="projects" data-i18n="projects">Projects</a>
+      <a href="#about" class="nav-item" data-nav="about" data-i18n="about">About</a>
+      <a href="#contact" class="nav-item" data-nav="contact" data-i18n="contact">Contact</a>
     </nav>
   </header>
 
   <!-- ============== MAIN ============== -->
-  <main class="main" id="main" tabindex="-1">
+  <main class="main" id="main" tabindex="0">
 
     <!-- ============== HOME ============== -->
     <section class="page active" data-page="home" data-screen-label="01 Home">
 
       <div class="hero" data-hero>
-        <canvas class="hero__network" aria-hidden="true"></canvas>
         <div class="hero__main">
           <div class="hero__row">
             <div class="hero__text">
               <div class="hero__eyebrow"><span class="hero__eyebrow-text" data-i18n-reserve="eyebrow"><span data-i18n="eyebrow">Industrial &amp; Systems Engineering, Georgia Tech</span></span></div>
               <h1 class="hero__name" lang="en">Abba <em>Ndomo</em></h1>
               <p class="hero__statement" data-i18n-reserve="statement"><span data-i18n="statement">Finding structure in complexity.</span></p>
+              <p class="hero__description" data-i18n="description">Exploring the intersection of mathematics, computation and better decisions.</p>
               <div class="hero__actions">
                 <a class="hero__cta" href="#projects" data-nav="projects">
                   <span data-i18n="cta">Selected work</span>
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h14m-6-6 6 6-6 6"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg>
                 </a>
                 <a class="hero__resume" href="resume.pdf?v=20260811" target="_blank" rel="noopener">
                   <span data-i18n="resume">Résumé</span>
@@ -75,8 +76,8 @@
             </div>
 
             <figure class="hero__portrait">
-              <img src="headshot.jpeg" width="1200" height="1600" alt="Portrait of Abba Ndomo" data-i18n-attr="alt:portrait.alt" fetchpriority="high" decoding="async">
-              <figcaption lang="en">FIG. 01 / ATLANTA, GA.</figcaption>
+              <div class="hero__frame"><img src="headshot.jpeg" width="1200" height="1600" alt="Portrait of Abba Ndomo" data-i18n-attr="alt:portrait.alt" fetchpriority="high" decoding="async"></div>
+              <figcaption lang="en"><span>Fig. 01 — Abba Ndomo</span><span>Atlanta, GA</span></figcaption>
             </figure>
           </div>
 
@@ -233,7 +234,7 @@
       <div class="section">
         <div class="section-head">
           <span class="page-number" aria-hidden="true">02 / 04</span>
-          <h2 data-i18n="projects">Projects</h2>
+          <h1 data-i18n="projects">Projects</h1>
         </div>
 
         <div class="ide">
@@ -255,7 +256,7 @@
       <div class="section">
         <div class="section-head">
           <span class="page-number" aria-hidden="true">03 / 04</span>
-          <h2 data-i18n="about">About</h2>
+          <h1 data-i18n="about">About</h1>
         </div>
 
         <!-- Label | content rows, in the same shape as the home page's Work rows. -->
@@ -288,7 +289,7 @@
       <div class="section">
         <div class="section-head">
           <span class="page-number" aria-hidden="true">04 / 04</span>
-          <h2 data-i18n="contact">Contact</h2>
+          <h1 data-i18n="contact">Contact</h1>
         </div>
 
         <p class="page-lead" data-i18n="contact.lead">Let's work together. Open to MLE and data engineering roles.</p>
@@ -322,22 +323,22 @@
 
   <!-- Mobile bottom tab bar (visible on phones only) -->
   <nav class="mob-nav" id="mob-nav">
-    <button class="mob-tab active" data-nav="home" aria-current="page">
+    <a class="mob-tab active" href="#home" data-nav="home" aria-current="page">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
       <span data-i18n="home">Home</span>
-    </button>
-    <button class="mob-tab" data-nav="projects">
+    </a>
+    <a class="mob-tab" href="#projects" data-nav="projects">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
       <span data-i18n="projects">Projects</span>
-    </button>
-    <button class="mob-tab" data-nav="about">
+    </a>
+    <a class="mob-tab" href="#about" data-nav="about">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       <span data-i18n="about">About</span>
-    </button>
-    <button class="mob-tab" data-nav="contact">
+    </a>
+    <a class="mob-tab" href="#contact" data-nav="contact">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 8l10 7 10-7"/></svg>
       <span data-i18n="contact">Contact</span>
-    </button>
+    </a>
   </nav>
 
 </div>

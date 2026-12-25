@@ -1,16 +1,17 @@
-// A sparse proximity graph in hero-local CSS pixels.
+// A sparse proximity graph in viewport CSS pixels.
 (() => {
-  const canvas = document.querySelector('.hero__network');
+  const canvas = document.querySelector('.site-network');
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
 
-  const hero = canvas.parentElement;
+  const lifetime = new AbortController();
+  const { signal } = lifetime;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(any-pointer: fine)');
   const cursor = { x: 0, y: 0, active: false, strength: 0 };
   let width, height, spacing, mobile;
   let nodes = [];
-  let visible = false;
+
   let frame = 0;
   let last = 0;
   let time = 0;
@@ -24,7 +25,7 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    ctx.fillStyle = ctx.strokeStyle = getComputedStyle(hero).getPropertyValue('--hero-accent').trim();
+    ctx.fillStyle = ctx.strokeStyle = getComputedStyle(canvas).getPropertyValue('--hero-accent').trim();
     ctx.lineWidth = 0.85;
 
     // Jitter a grid to leave irregular gaps without large empty patches.
@@ -38,7 +39,7 @@
       baseX: (i % cols + random()) * width / cols,
       baseY: (Math.floor(i / cols) + random()) * height / rows,
       phase: random() * Math.PI * 2,
-      size: 1 + random() * 1.35
+      size: 1 + random() * 0.65
     }));
     cursor.active = false;
     sync();
@@ -74,13 +75,13 @@
         const radius = spacing * (1.65 + pull * 0.6);
         const d2 = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
         if (d2 >= radius * radius) continue;
-        ctx.globalAlpha = (1 - d2 / (radius * radius)) * (0.32 + pull * 0.52);
+        ctx.globalAlpha = (1 - d2 / (radius * radius)) * (0.08 + 0.10 * a.x / width + pull * 0.4);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.stroke();
       }
-      ctx.globalAlpha = 0.62 + a.pull * 0.38;
+      ctx.globalAlpha = 0.18 + 0.16 * a.x / width + a.pull * 0.55;
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.size + a.pull, 0, Math.PI * 2);
       ctx.fill();
@@ -89,7 +90,7 @@
 
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (now - last < (mobile ? 33 : 16)) return;
+    if (now - last < (mobile ? 48 : 31)) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     time += dt;
@@ -101,24 +102,29 @@
     cancelAnimationFrame(frame);
     cursor.strength = 0;
     cursor.active = false;
-    if (!visible || document.hidden || !width || !height) return;
+    if (document.hidden || !width || !height) return;
     draw();
     if (!reduced.matches) frame = requestAnimationFrame(tick);
   }
 
-  hero.addEventListener('pointermove', event => {
+  window.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || !fine.matches || reduced.matches) return;
-    const rect = canvas.getBoundingClientRect();
-    cursor.x = event.clientX - rect.left;
-    cursor.y = event.clientY - rect.top;
+    cursor.x = event.clientX;
+    cursor.y = event.clientY;
     cursor.active = true;
-  });
-  hero.addEventListener('pointerleave', () => { cursor.active = false; });
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(hero);
-  document.addEventListener('visibilitychange', sync);
-  reduced.addEventListener('change', sync);
+  }, { signal, passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    cursor.active = false;
+  }, { signal });
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  document.addEventListener('visibilitychange', sync, { signal });
+  reduced.addEventListener('change', sync, { signal });
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return; // Keep listeners for back/forward cache restores.
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    lifetime.abort();
+  }, { signal });
 })();

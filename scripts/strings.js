@@ -24,6 +24,7 @@
       eyebrow: 'Industrial & Systems Engineering, Georgia Tech',
       cta: 'Selected work',
       statement: 'Finding structure in complexity.',
+      description: 'Exploring the intersection of mathematics, computation and better decisions.',
       resume: 'Résumé',
       learning: 'Learning',
 
@@ -143,6 +144,7 @@
       eyebrow: 'Uhandisi wa Viwanda na Mifumo, Georgia Tech',
       cta: 'Kazi teule',
       statement: 'Kutafuta mpangilio katika utata.',
+      description: 'Nachunguza jinsi hisabati na ukokotoaji zinavyoweza kutusaidia kufanya maamuzi bora.',
       resume: 'Wasifu',
       learning: 'Ninajifunza',
 
@@ -262,6 +264,7 @@
       eyebrow: 'Ingeniería Industrial y de Sistemas, Georgia Tech',
       cta: 'Proyectos destacados',
       statement: 'Encontrar estructura en la complejidad.',
+      description: 'Exploro cómo las matemáticas y la computación nos ayudan a tomar mejores decisiones.',
       resume: 'Currículum',
       learning: 'Aprendiendo',
 
@@ -381,6 +384,7 @@
       eyebrow: 'Промышленная и системная инженерия, Georgia Tech',
       cta: 'Избранные работы',
       statement: 'Ищу структуру в сложности.',
+      description: 'Изучаю, как математика и вычисления помогают принимать более взвешенные решения.',
       resume: 'Резюме',
       learning: 'Учу',
 
