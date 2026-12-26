@@ -43,8 +43,13 @@
   ];
 
   // ----------- Navigation -----------
-  let pendingPage;
-  function navigate(page) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let exit;
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) exit?.finish();
+  });
+
+  function navigate(page, initial = false) {
     const main = document.querySelector('.main');
     const current = document.querySelector('.page.active');
     const target = document.querySelector(`.page[data-page="${page}"]`);
@@ -60,22 +65,38 @@
     const screenLabel = document.getElementById('screen-label');
     if (screenLabel) screenLabel.textContent = target.dataset.screenLabel || '';
     history.replaceState({}, '', '#' + page);
-    clearTimeout(pendingPage);
     if (current === target) {
-      current.classList.remove('leaving');
+      exit?.cancel();
+      exit = null;
       return;
     }
-    if (current) {
-      current.classList.add('leaving');
-      pendingPage = setTimeout(() => {
-        current.classList.remove('active', 'leaving');
-        target.classList.add('active');
-        if (main) main.scrollTo({ top: 0, behavior: 'instant' });
-      }, 180);
-    } else {
+
+    function activate() {
+      const moveFocus = current?.contains(document.activeElement);
+      current?.classList.remove('active', 'intro');
       target.classList.add('active');
-      if (main) main.scrollTo({ top: 0, behavior: 'instant' });
+      main.scrollTo({ top: 0, behavior: 'instant' });
+      if (moveFocus) main.focus({ preventScroll: true });
     }
+
+    if (initial || reduced.matches || !current) {
+      exit?.cancel();
+      exit = null;
+      activate();
+      return;
+    }
+
+    // Reuse an in-flight exit. Only the latest destination can activate.
+    exit ??= current.animate([{ opacity: 0 }], {
+      duration: 140, easing: 'ease-in', fill: 'forwards'
+    });
+    const outgoing = exit;
+    outgoing.onfinish = () => {
+      if (exit !== outgoing) return;
+      exit = null;
+      activate();
+      outgoing.cancel();
+    };
   }
   window.__navigate = navigate;
 
@@ -97,8 +118,12 @@
     if (el && window.__term) window.__term.runCmd(el.dataset.cmd);
   });
 
-  const hash = (location.hash || '').replace('#', '');
-  if (['home', 'projects', 'about', 'contact'].includes(hash)) navigate(hash);
+  function followHash(initial) {
+    const page = location.hash.slice(1) || 'home';
+    if (['home', 'projects', 'about', 'contact'].includes(page)) navigate(page, initial);
+  }
+  followHash(true);
+  window.addEventListener('hashchange', () => followHash(false));
 
   // Plain digit shortcuts (1-4) — no modifiers, so browser combos like
   // Ctrl+1 (tab switching) are never hijacked. Inactive while typing.
@@ -204,9 +229,6 @@
       else t.removeAttribute('aria-current');
     });
     content.innerHTML = renderFileView(id);
-    content.style.animation = 'none';
-    content.offsetHeight;
-    content.style.animation = '';
     content.querySelectorAll('[data-go]').forEach(btn => {
       btn.addEventListener('click', () => openTab(btn.dataset.go));
     });

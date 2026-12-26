@@ -318,16 +318,7 @@ button { font-family: inherit; }
 .main:focus-visible { outline-offset: -3px; }
 a, button { touch-action: manipulation; }
 .page { display: none; }
-.page.active { display: block; animation: fadeIn 480ms var(--ease-out) both; }
-.page.leaving { display: block; animation: fadeOut 160ms cubic-bezier(.4,0,.6,1) both; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes fadeOut {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(-4px); }
-}
+.page.active { display: block; }
 
 .section {
   /* Same side gutter as the nav and the home page. */
@@ -437,6 +428,7 @@ a, button { touch-action: manipulation; }
   line-height: 0.96;
   letter-spacing: -0.035em;
 }
+.hero__name > * { display: inline-block; }
 .hero__name em { font-style: italic; }
 .hero__statement {
   margin: 24px 0 0;

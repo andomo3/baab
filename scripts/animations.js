@@ -1,99 +1,31 @@
-(function () {
-
-  // Shared reduced-motion flag — every JS-driven animation checks this.
-  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---------- Hero ready ----------
-  // No loading screen: the page shows as soon as it paints.
+(() => {
   const hero = document.querySelector('[data-hero]');
-  requestAnimationFrame(() => { if (hero) hero.classList.add('hero-loaded'); });
+  requestAnimationFrame(() => hero?.classList.add('hero-loaded'));
 
-  // ---------- Typewriter core ----------
-  function typewriter(el, text, speed, onDone) {
-    // Reserve the element's current height so clearing text doesn't collapse layout
-    const h = el.offsetHeight;
-    if (h > 0) el.style.minHeight = h + 'px';
-
-    el.textContent = '';
-    const cursor = document.createElement('span');
-    cursor.className = 'tw-cursor';
-    el.appendChild(cursor);
-    let i = 0;
-    function tick() {
-      if (i < text.length) {
-        cursor.insertAdjacentText('beforebegin', text[i]);
-        i++;
-        setTimeout(tick, speed + Math.random() * 18);
-      } else {
-        el.style.minHeight = '';
-        if (onDone) onDone(cursor);
-      }
-    }
-    tick();
-  }
-
-  // ---------- Scroll reveal ----------
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        el.classList.add('visible');
-        // Clear the inline stagger delay so later state changes aren't lagged
-        el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
-        revealObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.07, rootMargin: '0px 0px -24px 0px' });
-
-  // Section sub typewriter on scroll
-  const subObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      subObserver.unobserve(el);
-      const text = el.dataset.twText;
-      if (!text) return;
-      typewriter(el, text, 26, (cursor) => {
-        setTimeout(() => cursor.classList.add('tw-cursor-done'), 700);
-      });
-    });
-  }, { threshold: 0.8 });
-
-  function observeRevealTargets() {
-    document.querySelectorAll(
-      // The hero terminal is excluded — the load stagger already reveals it.
-      '.section-head, .role-row, .info-row, .rule-head, .star-item, .np-widget:not(.hero-terminal-row .np-widget)'
-    ).forEach((el, i) => {
-      if (el.classList.contains('reveal')) return;
-      el.classList.add('reveal');
-      el.style.transitionDelay = (i % 5) * 55 + 'ms';
-      revealObserver.observe(el);
-    });
-
-    // Skip under reduced motion, and skip subs with child elements —
-    // typewriting flattens textContent and would destroy styled spans.
-    if (!REDUCED_MOTION) {
-      document.querySelectorAll('.section-head .sub').forEach(el => {
-        if (el.dataset.twText || el.children.length > 0) return;
-        el.dataset.twText = el.textContent.trim();
-        el.textContent = '';
-        subObserver.observe(el);
-      });
+  // Keyboard and touch users can interact before the entrance completes.
+  function finishEntrance(event) {
+    const group = event.target.closest('.hero__portrait, .hero__langs, .hero__actions, .top-nav, .mob-nav, .ide, .info-row');
+    if (!group) return;
+    for (const effect of group.getAnimations({ subtree: true })) {
+      if (['enter', 'fade-in', 'extend-rule'].includes(effect.animationName)) effect.finish();
     }
   }
+  document.addEventListener('focusin', finishEntrance);
+  document.addEventListener('pointerdown', finishEntrance);
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { observeRevealTargets(); initParallax(); });
-  } else {
-    observeRevealTargets();
-    initParallax();
-  }
+  // Stagger only rows that actually enter the viewport together.
+  // Content stays readable when the observer or animations are unavailable.
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    let delay = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.style.setProperty('--delay', delay + 'ms');
+      target.classList.add('reveal');
+      delay = Math.min(delay + 55, 165);
+    }
+  }, { root: document.querySelector('.main') });
 
-  window.addEventListener('navigate', () => setTimeout(observeRevealTargets, 80));
-
-  // ---------- Parallax ----------
-  function initParallax() {
-    // removed
-  }
-
+  document.querySelectorAll('.role-row, .rule-head').forEach(row => observer.observe(row));
 })();

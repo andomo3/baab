@@ -14,6 +14,7 @@
   const buttons = names.map((name, index) => {
     const button = document.createElement('button');
     button.type = 'button';
+    button.style.setProperty('--order', index);
     const thumb = new Image();
     thumb.alt = '';
     thumb.src = 'photos/thumbs/' + name + '.webp';
@@ -26,7 +27,12 @@
   function label() {
     const labels = names.map(name => titles[name] || i18n.t('photos.' + name));
     buttons.forEach((button, i) => button.setAttribute('aria-label', labels[i]));
-    caption.textContent = 'Fig. ' + String(current + 1).padStart(2, '0') + ' / ' + labels[current];
+    const text = 'Fig. ' + String(current + 1).padStart(2, '0') + ' / ' + labels[current];
+    if (caption.textContent !== text) {
+      const line = document.createElement('span');
+      line.textContent = text;
+      caption.replaceChildren(line);
+    }
     frame.querySelector('.selected').alt = current ? labels[current] : i18n.t('portrait.alt');
     play.textContent = i18n.t(timer ? 'photos.pause' : 'photos.play');
     caption.setAttribute('aria-live', timer ? 'off' : 'polite');
