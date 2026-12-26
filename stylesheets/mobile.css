@@ -200,3 +200,13 @@
 
 }
 
+
+/* Give longer experience summaries a full row on narrow tablets. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  [aria-labelledby="work-h"] .role-row {
+    grid-template-columns: 1fr auto;
+    gap: 18px 24px;
+  }
+  [aria-labelledby="work-h"] .role-body { grid-column: 1 / -1; }
+  [aria-labelledby="work-h"] .role-when { grid-area: 1 / 2; }
+}
