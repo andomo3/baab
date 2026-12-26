@@ -452,12 +452,23 @@ a, button { touch-action: manipulation; }
 }
 .hero__portrait {
   grid-column: 9 / -1;
-  width: 79%;
-  max-width: 340px;
+  width: 115%;
+  max-width: 430px;
+  min-width: 0;
   justify-self: end;
   margin: 0;
 }
+.album {
+  display: grid;
+  grid-template-columns: 1fr max(44px, 15%);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 10px;
+  aspect-ratio: 1;
+}
 .hero__frame {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  background: #211d18;
   border: 1px solid #bba68b45;
   border-radius: 5px;
   overflow: hidden;
@@ -466,16 +477,16 @@ a, button { touch-action: manipulation; }
 .hero__portrait img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  position: absolute;
+  inset: 0;
   object-fit: cover;
-  object-position: 62% 30%;
+  object-position: center 65%;
   filter: saturate(0.74) contrast(1.04) sepia(0.12);
 }
 .hero__portrait figcaption {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   margin-top: 10px;
   font: 11px/1.4 var(--caption);
@@ -483,6 +494,40 @@ a, button { touch-action: manipulation; }
   letter-spacing: .04em;
   color: var(--hero-muted);
 }
+.hero__frame img:not(.selected) { opacity: 0; }
+.hero__frame img[data-photo="gathering"] { object-fit: contain; object-position: center; }
+.hero__frame img[data-photo="desk"] { object-position: 55% center; }
+.hero__frame img[data-photo="waffles"] { object-position: center 40%; }
+.filmstrip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.hero__portrait button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.filmstrip button {
+  position: relative;
+  flex: 1 0 36px;
+  opacity: .65;
+}
+.filmstrip img { border-radius: 3px; }
+.filmstrip button:is(:hover, :focus-visible, [aria-pressed="true"]) { opacity: 1; }
+.filmstrip button[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px var(--accent); }
+.photo-caption { flex: 1; overflow-wrap: anywhere; }
+.hero__portrait figcaption button { min-width: 44px; min-height: 44px; }
+.hero__portrait .photo-play { text-decoration: underline; text-underline-offset: 5px; }
+.hero__portrait .photo-next { border: 1px solid #887761; border-radius: 50%; font-size: 22px; }
+.hero__portrait button:hover { color: var(--fg); }
+.hero__portrait .photo-next:hover { background: #524232; }
 .hero__actions {
   margin-top: 25px;
   display: flex;

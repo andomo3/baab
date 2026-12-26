@@ -149,7 +149,7 @@
     animation: unveil 1.1s var(--ease-out) .32s both;
     transition: transform .35s ease-out;
   }
-  .hero__frame img { transition: filter .35s; }
+  .hero__frame img { transition: filter .35s, opacity .45s; }
 }
 @keyframes unveil {
   from { clip-path: inset(0 0 100%); }

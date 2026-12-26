@@ -147,8 +147,12 @@
   .hero__statement { margin-top: 14px; font-size: clamp(21px, 5.7vw, 32px); }
   .hero__actions { margin-top: 22px; gap: 4px 18px; font-size: 14px; }
   .hero__cta { padding: 0 16px; gap: 8px; }
-  .hero__portrait { width: min(74%, 250px); justify-self: start; }
+  .hero__portrait { width: min(100%, 340px); justify-self: center; }
   .hero__description { font-size: 14px; }
+  .album { display: flex; flex-direction: column; aspect-ratio: auto; }
+  .hero__frame { aspect-ratio: 4 / 5; }
+  .filmstrip { flex-direction: row; height: 55px; }
+  .filmstrip button { flex: 0 0 44px; }
   .hero__portrait figcaption { margin-top: 10px; font-size: 10px; }
   .hero__langs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 28px; gap: 0 16px; }
   .hero__lang { font-size: 14px; padding-top: 10px; }

@@ -21,7 +21,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-italic.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/geist-latin-wght-normal.woff2" crossorigin />
 <!-- The hero portrait is the largest thing above the fold: fetch it early. -->
-<link rel="preload" as="image" href="headshot.jpeg" fetchpriority="high" />
+<link rel="preload" as="image" href="photos/portrait.webp" fetchpriority="high" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D4A464'/></svg>" />
 <link rel="stylesheet" href="stylesheets/styles.css" />
 <link rel="stylesheet" href="stylesheets/enhancements.css" />
@@ -76,8 +76,17 @@
             </div>
 
             <figure class="hero__portrait">
-              <div class="hero__frame"><img src="headshot.jpeg" width="1200" height="1600" alt="Portrait of Abba Ndomo" data-i18n-attr="alt:portrait.alt" fetchpriority="high" decoding="async"></div>
-              <figcaption lang="en"><span>Fig. 01 — Abba Ndomo</span><span>Atlanta, GA</span></figcaption>
+              <div class="album">
+                <div class="hero__frame">
+                  <img class="selected" src="photos/portrait.webp" width="938" height="1250" alt="Portrait of Abba Ndomo" data-i18n-attr="alt:portrait.alt" fetchpriority="high" draggable="false">
+                </div>
+                <div class="filmstrip" role="group" aria-label="Photos" data-i18n-attr="aria-label:photos.label"></div>
+              </div>
+              <figcaption>
+                <span class="photo-caption" aria-live="polite">Fig. 01 / Abba Ndomo</span>
+                <button type="button" class="photo-play" hidden>Play</button>
+                <button type="button" class="photo-next" aria-label="Next photo" data-i18n-attr="aria-label:photos.next" hidden>→</button>
+              </figcaption>
             </figure>
           </div>
 
@@ -382,6 +391,7 @@
 <script src="scripts/terminal.js"></script>
 <script src="scripts/app.js"></script>
 <script src="scripts/hero.js"></script>
+<script src="scripts/gallery.js"></script>
 <script src="scripts/network.js"></script>
 <script src="scripts/enhancements.js"></script>
 <script src="scripts/animations.js"></script>
